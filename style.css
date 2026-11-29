@@ -304,7 +304,7 @@ body { overflow-x:clip; }
 @media (max-width:900px){.gallery.four{max-width:none}}
 /* sketch highlights: equal row height, highlights wider */
 .sk-row{align-items:center}
-.sk-mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:2.1;gap:clamp(12px,1.6vw,20px)}
+.sk-mosaic{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:minmax(0,3fr) minmax(0,2fr);aspect-ratio:2.1;gap:clamp(12px,1.6vw,20px)}
 .sk-mosaic figure{margin:0;overflow:hidden;background:#e4e3df;min-width:0;min-height:0;position:relative}
 .sk-mosaic figure:first-child{grid-row:1 / span 2}
 .sk-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
