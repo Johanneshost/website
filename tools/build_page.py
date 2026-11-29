@@ -22,15 +22,23 @@ def next_img(nx):
 MV='\n  <script type="module" src="../../js/model-viewer-3.5.0.min.js"></script>'
 def fig(slug,src,cap,alt):
     return f'<figure><img src="{img(slug,src)}" alt="{E(alt)}" loading="lazy"><figcaption>{E(cap)}</figcaption></figure>' if cap else f'<figure><img src="{img(slug,src)}" alt="{E(alt)}" loading="lazy"></figure>'
-def justified(slug,images):
+def justified(slug,images,rows=None):
     n=len(images); nrows=max(1,round(n/3.4)); base,extra=divmod(n,nrows)
-    sizes=[base+(1 if r>=nrows-extra else 0) for r in range(nrows)]
+    sizes=rows or [base+(1 if r>=nrows-extra else 0) for r in range(nrows)]
     out='<div class="gallery sketches">'; k=0
-    for sz in sizes:
+    for ri,sz in enumerate(sizes):
+        grp=images[k:k+sz]
+        if sz==3 and len(grp[0])>3 and grp[0][3]>=2:
+            out+='<div class="sk-mosaic">'
+            for it in grp:
+                src,cap,alt=it[:3]; url=img(slug,src); w,h=Image.open(os.path.join(ROOT,'bilder',slug,os.path.basename(url))).size
+                out+=f'<figure><img src="{url}" alt="{E(alt)}" loading="lazy" width="{w}" height="{h}"><figcaption>{E(cap)}</figcaption></figure>'
+            out+='</div>'; k+=sz; continue
         out+='<div class="sk-row">'
-        for src,cap,alt in images[k:k+sz]:
+        for it in images[k:k+sz]:
+            src,cap,alt=it[:3]; wt=it[3] if len(it)>3 else 1
             url=img(slug,src); w,h=Image.open(os.path.join(ROOT,'bilder',slug,os.path.basename(url))).size; ar=w/h
-            out+=f'<figure style="flex:{ar:.3f} 1 0"><img src="{url}" alt="{E(alt)}" loading="lazy" width="{w}" height="{h}"><figcaption>{E(cap)}</figcaption></figure>'
+            out+=f'<figure{" class=hl" if wt>1 else ""} style="flex:{ar*wt:.3f} 1 0"><img src="{url}" alt="{E(alt)}" loading="lazy" width="{w}" height="{h}"><figcaption>{E(cap)}</figcaption></figure>'
         out+='</div>'; k+=sz
     return out+'</div>'
 def build(p):
@@ -57,7 +65,7 @@ def build(p):
         if sec.get('images'):
             cls='gallery four' if sec.get('layout')=='four' else 'gallery sketches' if sec.get('layout')=='sketches' else ('gallery two' if len(sec['images'])==4 else ('gallery one' if len(sec['images'])==1 else 'gallery'))
             if sec.get('layout')=='sketches':
-                gal=justified(s,sec['images'])
+                gal=justified(s,sec['images'],sec.get('rows'))
             else:
                 gal=f'<div class="{cls}">'+''.join(fig(s,*i) for i in sec['images'])+'</div>'
         head=f'<h2>{E(sec["title"])}</h2>'
@@ -70,7 +78,7 @@ def build(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(p["title"])} · {E(p["sub"])} · Leonard Philp</title>
 <meta name="description" content="{E(p["desc"])}">
-<link rel="stylesheet" href="../../style.css?v=36">
+<link rel="stylesheet" href="../../style.css?v=38">
 </head>
 <body>
   <nav class="label"><a href="../../">Leonard Philp</a><ul><li><a href="../../#work">Work</a></li><li><a href="../../#about">About</a></li><li><a href="../../#newsletter">Newsletter</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
