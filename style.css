@@ -296,3 +296,7 @@ body { overflow-x:clip; }
 .model3d model-viewer:active{cursor:grabbing}
 .model3d figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-top:10px;text-align:center}
 @media (max-width:720px){.model3d model-viewer{height:62vh}}
+/* 4-up process row */
+.gallery.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gallery.four img{aspect-ratio:4/3;object-fit:cover;height:auto;cursor:zoom-in}
+@media (max-width:900px){.gallery.four{grid-template-columns:repeat(2,minmax(0,1fr))}}

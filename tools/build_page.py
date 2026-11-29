@@ -55,7 +55,7 @@ def build(p):
             src,alt=sec['model']
             gal=f'<figure class="model3d"><model-viewer src="../../{src}" alt="{E(alt)}" camera-controls camera-orbit="35deg 75deg auto" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1" environment-image="neutral" touch-action="pan-y" loading="lazy"></model-viewer><figcaption>Drag to rotate · scroll or pinch to zoom · right-drag to move</figcaption></figure>'
         if sec.get('images'):
-            cls='gallery sketches' if sec.get('layout')=='sketches' else ('gallery two' if len(sec['images'])==4 else ('gallery one' if len(sec['images'])==1 else 'gallery'))
+            cls='gallery four' if sec.get('layout')=='four' else 'gallery sketches' if sec.get('layout')=='sketches' else ('gallery two' if len(sec['images'])==4 else ('gallery one' if len(sec['images'])==1 else 'gallery'))
             if sec.get('layout')=='sketches':
                 gal=justified(s,sec['images'])
             else:
@@ -70,7 +70,7 @@ def build(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(p["title"])} · {E(p["sub"])} · Leonard Philp</title>
 <meta name="description" content="{E(p["desc"])}">
-<link rel="stylesheet" href="../../style.css?v=34">
+<link rel="stylesheet" href="../../style.css?v=35">
 </head>
 <body>
   <nav class="label"><a href="../../">Leonard Philp</a><ul><li><a href="../../#work">Work</a></li><li><a href="../../#about">About</a></li><li><a href="../../#newsletter">Newsletter</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
