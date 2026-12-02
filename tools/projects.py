@@ -104,5 +104,13 @@ build(dict(slug='detail-sander', title='Product Analysis: Detail Sander', sub='R
   sections=[
    dict(title='Brief', text=['Together with Konstantin Weilinger, I took a detail sander apart and analysed every part for repairability, materials and manufacturing. The findings were laser-engraved into the frame of two presentation boards with a vacuum-formed inlay.']),
    dict(title='Boards', images=[(S+'cover-board-detail.jpg','Findings engraved into the frame','Findings laser-engraved into the board frame'),(S+'two-boards.jpg','Two boards with the disassembled sander','Two presentation boards with the disassembled sander'),(S+'vacuum-formed-inlay.jpg','Vacuum-formed inlay','Vacuum-formed inlay holding the sander parts')]),
-  ], next=('01','SCORP.ION','../scorpion/')))
+  ], next=('11','Cordless Screwdriver','../cordless-screwdriver/')))
+build(dict(slug='cordless-screwdriver', title='Cordless Screwdriver', sub='Exploded 3D model',
+  desc='A cordless screwdriver by Leonard Philp, modelled part by part in Blender: housing, planetary gearbox, motor, electronics and battery cells, as an interactive exploded view.',
+  label='11 / 3D modelling', tagline='A cordless screwdriver modelled part by part in Blender, down to the planetary gearbox, the motor and the battery cells. Turn it, zoom in and take it apart.',
+  cover=(U+'11-akkuschrauber/11-screwdriver-cover.jpg','Cordless screwdriver 3D model by Leonard Philp'),
+  meta=[('Type','Personal project'),('Software','Blender'),('Methods','3D modelling · Rendering')],
+  sections=[
+   dict(title='Exploded view', text=['Press Explode to pull the screwdriver apart. Every assembly moves out along its axis and gets a label.'], html='<div class="explode-viewer" data-src="../../bilder/screwdriver/akkuschrauber.glb"><div class="ev-stage"></div><svg class="ev-lines" aria-hidden="true"></svg><div class="ev-labels" aria-hidden="true"></div><button class="ev-btn" type="button">Explode</button><p class="ev-hint">Drag to rotate · scroll or pinch to zoom</p></div>'),
+  ], extra='\n  <script type="importmap">{"imports":{"three":"../../js/three/three.module.min.js"}}</script>\n  <script type="module" src="../../js/explode-viewer.js?v=1"></script>', next=('01','SCORP.ION','../scorpion/')))
 import seo  # icons, canonical, Open Graph, sitemap
