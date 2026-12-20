@@ -324,4 +324,3 @@ body { overflow-x:clip; }
 .ev-btn:hover{background:#e8653c}
 .ev-hint{position:absolute;right:16px;bottom:16px;margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.5}
 @media (max-width:720px){.explode-viewer{height:70vh}.ev-label{font-size:9px}.ev-hint{display:none}}
-.cv-cols .cv-group .cv-sub { margin-top:40px; }
